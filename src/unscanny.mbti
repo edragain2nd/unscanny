@@ -1,6 +1,9 @@
+// Generated using `moon info`, DON'T EDIT IT
 package "edragain2nd/unscanny"
 
 // Values
+
+// Errors
 
 // Types and methods
 pub struct CharPredicate {
@@ -47,5 +50,4 @@ pub(open) trait Pattern {
 impl Pattern for Char
 impl Pattern for String
 impl Pattern for Array[Char]
-impl Pattern for CharPredicate
 
