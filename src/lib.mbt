@@ -177,7 +177,7 @@ pub fn Scanner::to(self : Scanner, end : Int) -> String {
   self.str.substring(start=self.cursor, end=real_end)
 }
 
-/// cos moonbit donot have syntax of slice or Range
+/// Because MoonBit does not have syntax for slice or Range,
 /// we use two parameters instead
 
 ///|
@@ -353,9 +353,9 @@ pub fn Scanner::eat(self : Scanner) -> Char? {
 pub fn Scanner::uneat(self : Scanner) -> Char? {
   let unpeeked = self.before().rev().iter().nth(0)
   match unpeeked {
-    Some(unpeeked) as token => {
-      self.cursor -= unpeeked.to_string().length()
-      token
+    Some(char) => {
+      self.cursor -= char.to_string().length()
+      Some(char)
     }
     None => None
   }
@@ -497,9 +497,9 @@ pub fn Scanner::jump(self : Scanner, target : Int) -> Unit {
 /// Adjusts the given index to ensure it falls on a valid UTF-16 character
 /// boundary within the scanner's string.
 /// 
-/// cos moonbit use utf16, the length of Stirng is different.
-/// for example the length of 🦍 is 4 in rust.
-/// but in moonbit the length(String) is 2 (🦍.to_bytes().length() is 4)
+/// Because MoonBit uses UTF-16, the length of String is different.
+/// For example, the length of 🦍 is 4 in Rust,
+/// but in MoonBit the length(String) is 2 (🦍.to_bytes().length() is 4).
 /// I prefer the former.
 /// 
 /// Parameters:
@@ -600,12 +600,8 @@ pub impl Pattern for CharPredicate with matches(self, str : String) {
 
 ///|
 pub impl Pattern for CharPredicate with expected(self) {
-  // just to avoid warning
-  let mut flag = (self.pred)('a')
-  if flag == true {
-    flag = false
-  }
-  fail("expected closure to return `true` but `\{flag}`")
+  let _ = self.pred
+  fail("expected character predicate to match")
 }
 
 ///|
@@ -882,7 +878,7 @@ test "test_expect_array_fail" {
 }
 
 ///|
-test "test_expect_array_fail" {
+test "test_expect_array_fail_with_multiple_chars" {
   let mut flag : Bool = false
   try {
     let s = Scanner::new("no turtle or dolphin in sight")
